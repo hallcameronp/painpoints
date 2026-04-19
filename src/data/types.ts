@@ -39,6 +39,20 @@ export const STAGE_LABELS: Record<Stage, string> = {
   other: 'Other',
 };
 
+export const STAGE_SHORT_LABELS: Record<Stage, string> = {
+  login: 'Login',
+  search_browse: 'Search',
+  plan: 'Plan',
+  purchase: 'Purchase',
+  receive_delivery: 'Delivery',
+  pickup_item: 'Pickup',
+  track_order: 'Track',
+  return_item: 'Return',
+  cancel_item: 'Cancel',
+  use_item: 'Use',
+  other: 'Other',
+};
+
 export type Severity = 'low' | 'medium' | 'high';
 
 export type Review = {

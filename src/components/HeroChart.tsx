@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import type { StageSummary, Stage } from '@/data/types';
-import { STAGE_ORDER } from '@/data/types';
+import { STAGE_ORDER, STAGE_SHORT_LABELS } from '@/data/types';
 import styles from './HeroChart.module.css';
 
 type TooltipState = { x: number; y: number; stage: StageSummary } | null;
@@ -93,10 +93,12 @@ export default function HeroChart({ stages, selectedStage, onSelect }: Props) {
         const stage = stageMap.get(d);
         if (!stage) return;
         const rect = (event.target as SVGRectElement).getBoundingClientRect();
-        const container = containerRef.current!.getBoundingClientRect();
+        const container = containerRef.current;
+        if (!container) return;
+        const containerRect = container.getBoundingClientRect();
         setTooltip({
-          x: rect.left - container.left + rect.width / 2,
-          y: rect.top - container.top,
+          x: rect.left - containerRect.left + rect.width / 2,
+          y: rect.top - containerRect.top,
           stage,
         });
       })
@@ -116,7 +118,7 @@ export default function HeroChart({ stages, selectedStage, onSelect }: Props) {
       )
       .attr('font-size', '10px')
       .attr('font-weight', d => (d === selectedStage ? '600' : '400'))
-      .text(d => stageMap.get(d)?.label.split(' ')[0] ?? d);
+      .text(d => STAGE_SHORT_LABELS[d]);
   }, [stages, selectedStage, onSelect]);
 
   return (
