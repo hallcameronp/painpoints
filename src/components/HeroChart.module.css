@@ -1,0 +1,28 @@
+.container {
+  position: relative;
+  width: 100%;
+}
+
+.tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--color-text-primary);
+  color: var(--color-surface);
+  padding: 6px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 12px;
+  z-index: 10;
+  margin-top: -8px;
+}
+
+.tooltipStage {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.tooltipMeta {
+  opacity: 0.75;
+  font-size: 11px;
+}
