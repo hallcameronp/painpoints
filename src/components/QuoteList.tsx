@@ -4,12 +4,13 @@ import styles from './QuoteList.module.css';
 type Props = { quotes: Review[] };
 
 function Stars({ rating }: { rating: number }) {
+  const clamped = Math.min(5, Math.max(1, Math.round(rating)));
   return (
     <span
       className={styles.stars}
-      aria-label={`${rating} out of 5 stars`}
+      aria-label={`${clamped} out of 5 stars`}
     >
-      {'★'.repeat(rating)}{'☆'.repeat(5 - rating)}
+      {'★'.repeat(clamped)}{'☆'.repeat(5 - clamped)}
     </span>
   );
 }
@@ -26,7 +27,7 @@ export default function QuoteList({ quotes }: Props) {
           <blockquote className={styles.quote}>"{review.quote}"</blockquote>
           <div className={styles.meta}>
             <Stars rating={review.star_rating} />
-            <span>👍 {review.helpfulness_count.toLocaleString()} found helpful</span>
+            <span><span aria-hidden="true">👍</span> {review.helpfulness_count.toLocaleString()} found helpful</span>
           </div>
         </div>
       ))}
