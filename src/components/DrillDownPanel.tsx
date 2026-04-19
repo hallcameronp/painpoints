@@ -1,3 +1,5 @@
+'use client';
+
 import type { Severity, StageSummary } from '@/data/types';
 import PainPointList from './PainPointList';
 import QuoteList from './QuoteList';

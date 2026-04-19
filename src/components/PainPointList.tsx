@@ -1,3 +1,5 @@
+'use client';
+
 import type { PainPointSummary } from '@/data/types';
 import styles from './PainPointList.module.css';
 
