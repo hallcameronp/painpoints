@@ -6,7 +6,7 @@
 
 **Architecture:** `page.tsx` (Server Component) imports `reviews.json` and calls `loader.ts` at build time, passing pre-computed `StageSummary[]` to `InteractiveViz` (Client Component). D3 renders the hero bar chart via `useEffect`. Drill-down panel is pure React. No server, no database — static export.
 
-**Tech Stack:** Next.js 15 (App Router, static export), D3 v7, TypeScript, CSS Modules, Jest + React Testing Library
+**Tech Stack:** Next.js 16 (App Router, static export), D3 v7, TypeScript, CSS Modules, Jest + React Testing Library
 
 ---
 
