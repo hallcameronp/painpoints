@@ -13,8 +13,8 @@ export default function PainPointList({ painPoints, selectedPainPoint, onSelect 
   const maxCount = Math.max(...painPoints.map(p => p.reviewCount), 1);
 
   return (
-    <div className={styles.list}>
-      <div className={styles.listLabel}>Top Pain Points</div>
+    <div className={styles.list} role="group" aria-labelledby="pain-point-list-label">
+      <div id="pain-point-list-label" className={styles.listLabel}>Top Pain Points</div>
       {painPoints.map(point => (
         <button
           type="button"

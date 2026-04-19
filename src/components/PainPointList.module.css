@@ -28,7 +28,7 @@
 }
 
 .row[aria-pressed='true'] {
-  background: var(--color-bg);
+  background: #e8edf2;
 }
 
 .row[data-severity='high'] { border-left-color: var(--color-pain-high); }
