@@ -1,0 +1,56 @@
+import type { StageSummary } from '@/data/types';
+import PainPointList from './PainPointList';
+import QuoteList from './QuoteList';
+import styles from './DrillDownPanel.module.css';
+
+type Props = {
+  stage: StageSummary | null;
+  selectedPainPoint: string | null;
+  onSelectPainPoint: (name: string | null) => void;
+  onClose: () => void;
+};
+
+const SEVERITY_LABELS: Record<string, string> = {
+  high: 'HIGH PAIN',
+  medium: 'MEDIUM PAIN',
+  low: 'LOW PAIN',
+};
+
+export default function DrillDownPanel({
+  stage,
+  selectedPainPoint,
+  onSelectPainPoint,
+  onClose,
+}: Props) {
+  if (!stage) return null;
+
+  const activePainPoint =
+    stage.painPoints.find(p => p.name === selectedPainPoint) ??
+    stage.painPoints[0];
+
+  return (
+    <div className={styles.panel} role="region" aria-label={`${stage.label} details`}>
+      <div className={styles.header}>
+        <div>
+          <div className={styles.headerLabel}>
+            {stage.label} · {SEVERITY_LABELS[stage.severity]}
+          </div>
+          <div className={styles.headerMeta}>
+            {stage.reviewCount.toLocaleString()} reviews · avg {stage.avgStarRating}★
+          </div>
+        </div>
+        <button onClick={onClose} aria-label="Close panel" className={styles.closeButton}>
+          ✕
+        </button>
+      </div>
+      <div className={styles.body}>
+        <PainPointList
+          painPoints={stage.painPoints}
+          selectedPainPoint={selectedPainPoint ?? activePainPoint?.name ?? null}
+          onSelect={onSelectPainPoint}
+        />
+        <QuoteList quotes={activePainPoint?.topQuotes ?? []} />
+      </div>
+    </div>
+  );
+}
